@@ -1,0 +1,135 @@
+---
+title: Integrations and Extensions
+description: Connect your documentation space with other tools and services. Learn about built-in integrations and how to extend functionality with webhooks.
+---
+
+## Overview
+
+Extend your Stephen Robles documentation space by connecting it to popular third-party services. Use built-in integrations for GitHub and Slack, set up webhooks for automated updates, embed external content, or build custom solutions via the API. These features help you streamline workflows and keep your documentation synchronized across tools.
+
+<Callout kind="info">
+Review the available integrations below and follow the setup guides to get started quickly.
+</Callout>
+
+## Popular Integrations
+
+Discover ready-to-use connections that enhance your documentation workflow.
+
+<Columns cols={3}>
+  <Card title="GitHub" icon="github" href="https://github.com">
+    Sync repositories, automate pull requests, and trigger documentation updates on commits.
+  </Card>
+  <Card title="Slack" icon="message-circle" href="https://slack.com">
+    Send notifications for new pages, comments, or updates directly to your team channels.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://zapier.com">
+    Connect with 5,000+ apps for no-code automations like form submissions to docs.
+  </Card>
+</Columns>
+
+## Webhook Setup
+
+Webhooks enable real-time updates from your documentation space to external services. Use them to notify tools when pages are created, updated, or published.
+
+<Steps>
+  <Step title="Generate Webhook URL" icon="link">
+    Navigate to your workspace settings and create a new webhook. Copy the generated URL, which looks like `https://api.example.com/v1/webhooks/your-webhook-id`.
+  </Step>
+  <Step title="Configure Payload" icon="settings">
+    Select events to subscribe to, such as `page.created` or `page.updated`.
+
+    ```json
+    {
+      "event": "page.updated",
+      "data": {
+        "id": "doc-123",
+        "title": "Updated Page",
+        "url": "https://docs.example.com/page"
+      }
+    }
+    ```
+  </Step>
+  <Step title="Test the Webhook" icon="play">
+    Trigger an event by updating a page. Verify the payload arrives at your endpoint.
+  </Step>
+  <Step title="Secure the Endpoint" icon="shield">
+    Add HMAC signature verification using your secret key.
+  </Step>
+</Steps>
+
+## API Access for Custom Integrations
+
+Build advanced integrations using the REST API at `https://api.example.com`. Authenticate with an API key.
+
+<Tabs>
+  <Tab title="JavaScript" icon="code">
+    ```javascript
+    const response = await fetch('https://api.example.com/v1/pages', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer YOUR_API_KEY`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        title: 'New Page',
+        content: 'Hello from integration!'
+      })
+    });
+    const data = await response.json();
+    console.log(data);
+    ```
+  </Tab>
+  <Tab title="Python" icon="python">
+    ```python
+    import requests
+
+    headers = {
+        'Authorization': 'Bearer YOUR_API_KEY',
+        'Content-Type': 'application/json'
+    }
+    data = {'title': 'New Page', 'content': 'Hello from integration!'}
+    response = requests.post('https://api.example.com/v1/pages', json=data, headers=headers)
+    print(response.json())
+    ```
+  </Tab>
+</Tabs>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token for authentication. Generate in workspace settings.
+</ParamField>
+
+<ParamField body="title" param-type="string" required="true">
+  Page title.
+</ParamField>
+
+## Embedding External Content
+
+Embed live content from other services using iframe or oEmbed support.
+
+```html
+<iframe
+  src="https://your-embed-url.com/widget"
+  width="100%"
+  height="400"
+  frameborder="0">
+</iframe>
+```
+
+Supported providers include YouTube, GitHub Gists, and Figma.
+
+## Best Practices
+
+<Callout kind="tip">
+Always use HTTPS endpoints for webhooks and rotate API keys regularly.
+</Callout>
+
+<Expandable title="Advanced Security" default-open="false">
+  Implement IP whitelisting and rate limiting for all incoming webhooks. Monitor logs for unusual activity.
+
+  ```bash
+  # Example webhook receiver with signature verification
+  webhook-sign=$(echo -n "$payload" | openssl dgst -sha256 -hmac "$WEBHOOK_SECRET" | cut -d' ' -f2)
+  ```
+</Expandable>
+
+Follow these practices to maintain secure and reliable connections. For more, check the [API Reference](/api-reference).

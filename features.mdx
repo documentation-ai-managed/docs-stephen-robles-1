@@ -1,0 +1,143 @@
+---
+title: Core Features
+description: Explore the essential features of the documentation platform. Discover how to organize, collaborate, and maintain your project docs effectively.
+---
+
+## Overview
+
+Stephen Robles provides a robust set of core features to help you manage project documentation efficiently. You can structure your docs with folders, collaborate seamlessly with teams, edit rich content, search effectively, and export in multiple formats. These tools streamline your workflow from creation to sharing.
+
+<Callout kind="info">
+Start by organizing your docs into folders to maintain clarity as your project grows.
+</Callout>
+
+## Key Features
+
+Discover the essential capabilities at a glance.
+
+<Columns cols={3}>
+  <Card title="Document Organization" icon="folder" href="#organization">
+    Create nested folders and manage your docs hierarchically.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Work with teams using version control and real-time edits.
+  </Card>
+  <Card title="Rich Editing" icon="edit-3" href="#editing">
+    Format content with powerful text tools and embeds.
+  </Card>
+  <Card title="Search & Tags" icon="search" href="#search">
+    Find content quickly with advanced search and tagging.
+  </Card>
+  <Card title="Export Options" icon="download" href="#export">
+    Generate PDFs, Markdown, or HTML for sharing.
+  </Card>
+</Columns>
+
+## Document Organization and Folders
+
+Organize your documentation into intuitive folder structures to keep everything accessible.
+
+<Steps>
+  <Step title="Create a Folder" icon="plus">
+    Navigate to your workspace root and select the new folder option.
+  </Step>
+  <Step title="Nest Documents" icon="folder-plus">
+    Drag and drop files into subfolders for hierarchical organization.
+  </Step>
+  <Step title="Reorder" icon="move">
+    Use drag-and-drop to rearrange folders and docs dynamically.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Workspace] --> B[Projects]
+    B --> C[iOS Shortcuts]
+    B --> D[Apple Reviews]
+    C --> E[Guides]
+    C --> F[Templates]
+```
+
+## Collaboration and Version Control
+
+Invite team members to collaborate with full version history and change tracking.
+
+<Tabs>
+  <Tab title="Invite Users" icon="user-plus">
+    Share a workspace link or add emails directly. Set permissions for view, edit, or admin roles.
+  </Tab>
+  <Tab title="Version History" icon="git-branch">
+    View changes, restore previous versions, or compare diffs easily.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+Enable notifications for @mentions to stay updated on changes.
+</Callout>
+
+## Rich Text Editing and Formatting
+
+Edit documents with a full-featured editor supporting Markdown, embeds, and custom styles.
+
+<CodeGroup tabs="Markdown,Preview">
+  ```markdown
+  # Welcome to Shortcuts
+
+  Use **bold** for emphasis and `inline code` for snippets.
+
+  - List item 1
+  - List item 2
+
+  > Blockquote for tips.
+  ```
+  ```html
+  <h1>Welcome to Shortcuts</h1>
+
+  <p>Use <strong>bold</strong> for emphasis and <code>inline code</code> for snippets.</p>
+
+  <ul>
+    <li>List item 1</li>
+    <li>List item 2</li>
+  </ul>
+
+  <blockquote>Blockquote for tips.</blockquote>
+  ```
+</CodeGroup>
+
+## Search and Tagging Functionality
+
+Quickly locate content using full-text search and custom tags.
+
+Add tags like `ios`, `shortcuts`, or `review` to docs. Search combines keywords, tags, and folder paths for precise results.
+
+<Expandable title="Advanced Search Tips" default-open="false">
+Combine operators like `tag:ios shortcuts` to filter effectively.
+</Expandable>
+
+## Export Options for Different Formats
+
+Export your documentation for offline use or integration.
+
+<Tabs>
+  <Tab title="PDF" icon="file-text">
+    Ideal for sharing polished reports.
+  </Tab>
+  <Tab title="Markdown" icon="code">
+    ```bash
+    # Export via CLI
+    stephen export --format md --output docs/
+    ```
+  </Tab>
+  <Tab title="HTML" icon="globe">
+    Generate a static site for hosting.
+  </Tab>
+</Tabs>
+
+<Columns cols={2}>
+  <Card title="Get Started" icon="rocket" href="/quickstart">
+    Follow the quickstart guide.
+  </Card>
+  <Card title="Advanced Guides" icon="book-open" href="/guides">
+    Dive deeper into customization.
+  </Card>
+</Columns>
